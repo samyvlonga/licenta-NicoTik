@@ -1,0 +1,166 @@
+@page
+@model NicoTik.Pages.CheckoutModel
+@{
+    ViewData["Title"] = "Finalizează comanda";
+}
+
+<section class="py-5">
+    <div class="container">
+
+        <div class="row mb-4">
+            <div class="col">
+                <h2 class="fw-bold">
+                    <i class="bi bi-clipboard-check me-2" style="color: #e8a020;"></i>Finalizează comanda
+                </h2>
+                <p class="text-muted">Completați datele de livrare pentru a plasa comanda.</p>
+            </div>
+        </div>
+
+        @if (!Model.ItemsCos.Any())
+        {
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Coșul este gol. <a asp-page="/Magazine">Mergi la magazin</a>
+            </div>
+        }
+        else
+        {
+            <form method="post">
+                <div class="row g-4">
+                   
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm p-4" style="border-radius:12px;">
+                            <h5 class="fw-bold mb-4">Date de contact și livrare</h5>
+
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                           
+                            <div class="mb-3">
+                                <label asp-for="Input.NumeClient" class="form-label fw-semibold"></label>
+                                <input asp-for="Input.NumeClient" class="form-control" placeholder="ex: Ion Popescu" />
+                                <span asp-validation-for="Input.NumeClient" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                               
+                                <div class="col-md-6">
+                                    <label asp-for="Input.Telefon" class="form-label fw-semibold"></label>
+                                    <input asp-for="Input.Telefon" class="form-control" placeholder="07XX XXX XXX" />
+                                    <span asp-validation-for="Input.Telefon" class="text-danger small"></span>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label asp-for="Input.Email" class="form-label fw-semibold"></label>
+                                    <input asp-for="Input.Email" class="form-control" placeholder="email@exemplu.ro" />
+                                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <hr class="my-3" />
+                            <h6 class="fw-semibold mb-3 text-muted">Adresă de livrare</h6>
+
+                          
+                            <div class="mb-3">
+                                <label asp-for="Input.Adresa" class="form-label fw-semibold"></label>
+                                <input asp-for="Input.Adresa" class="form-control" placeholder="Strada, număr, bloc, apartament" />
+                                <span asp-validation-for="Input.Adresa" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                
+                                <div class="col-md-5">
+                                    <label asp-for="Input.Localitate" class="form-label fw-semibold"></label>
+                                    <input asp-for="Input.Localitate" class="form-control" placeholder="ex: Rădăuți" />
+                                    <span asp-validation-for="Input.Localitate" class="text-danger small"></span>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label asp-for="Input.Judet" class="form-label fw-semibold"></label>
+                                    <input asp-for="Input.Judet" class="form-control" placeholder="ex: Suceava" />
+                                    <span asp-validation-for="Input.Judet" class="text-danger small"></span>
+                                </div>
+                                
+                                <div class="col-md-3">
+                                    <label asp-for="Input.CodPostal" class="form-label fw-semibold"></label>
+                                    <input asp-for="Input.CodPostal" class="form-control" placeholder="725400" />
+                                </div>
+                            </div>
+
+                          
+                            <div class="mb-3">
+                                <label asp-for="Input.Observatii" class="form-label fw-semibold"></label>
+                                <textarea asp-for="Input.Observatii" class="form-control" rows="3"
+                                          placeholder="Ex: Sunați înainte de livrare, etaj 2 fără lift, etc."></textarea>
+                            </div>
+                        </div>
+
+                      
+                        <div class="card border-0 shadow-sm p-4 mt-3" style="border-radius:12px; background:#f8f9fa;">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-cash-coin me-2 text-success"></i>Modalitate de plată</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="plata" id="ramburs" value="ramburs" checked>
+                                <label class="form-check-label" for="ramburs">
+                                    <strong>Ramburs la livrare</strong> — plătești când primești marfa
+                                </label>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="radio" name="plata" id="transfer" value="transfer">
+                                <label class="form-check-label" for="transfer">
+                                    <strong>Transfer bancar</strong> — vei primi detaliile bancare pe email
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-5">
+                        <div class="card border-0 shadow-sm" style="border-radius:12px; position:sticky; top:80px;">
+                            <div class="card-header bg-dark text-white p-3" style="border-radius:12px 12px 0 0;">
+                                <h6 class="mb-0 fw-bold"><i class="bi bi-receipt me-2"></i>Sumar comandă</h6>
+                            </div>
+                            <div class="card-body p-3">
+                                @foreach (var item in Model.ItemsCos)
+                                {
+                                    <div class="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom">
+                                        <div style="flex:1; padding-right:10px;">
+                                            <small class="fw-semibold d-block">@item.NumeProdus</small>
+                                            <small class="text-muted">@item.Cantitate × @item.PretUnitar.ToString("N2") lei/@item.UnitateMasura</small>
+                                        </div>
+                                        <strong class="text-nowrap">@((item.PretUnitar * item.Cantitate).ToString("N2")) lei</strong>
+                                    </div>
+                                }
+
+                                <div class="d-flex justify-content-between mt-2">
+                                    <span class="text-muted">Subtotal</span>
+                                    <span>@Model.Total.ToString("N2") lei</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">Transport</span>
+                                    <span class="text-success fw-semibold">Gratuit*</span>
+                                </div>
+                                <hr />
+                                <div class="d-flex justify-content-between">
+                                    <strong style="font-size:1.1rem;">Total de plată</strong>
+                                    <strong style="font-size:1.3rem; color:#e8a020;">@Model.Total.ToString("N2") lei</strong>
+                                </div>
+                            </div>
+
+                            <div class="card-footer bg-white p-3" style="border-radius:0 0 12px 12px;">
+                                <button type="submit" class="btn btn-dark w-100 fw-bold py-2" style="font-size:1rem;">
+                                    <i class="bi bi-check-circle me-2"></i>Plasează comanda
+                                </button>
+                                <a asp-page="/Cos" class="btn btn-outline-secondary w-100 mt-2 btn-sm">
+                                    <i class="bi bi-arrow-left me-1"></i>Înapoi la coș
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

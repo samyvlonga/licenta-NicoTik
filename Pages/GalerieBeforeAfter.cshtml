@@ -1,0 +1,272 @@
+﻿@page
+@model NicoTik.Pages.GalerieBeforeAfterModel
+@{
+    ViewData["Title"] = "Galerie Before & After";
+    ViewData["Description"] = "Vezi transformările realizate de NikoTik — comparație înainte și după lucrare.";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>
+            <i class="bi bi-arrow-left-right me-2" style="color:var(--accent)"></i>
+            Galerie Before &amp; After
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="/Index">Acasă</a></li>
+                <li class="breadcrumb-item active">Before &amp; After</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="section-pad">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Transformări realizate de NikoTik</h2>
+            <p>Trage slider-ul pentru a compara starea înainte și după lucrare</p>
+            <div class="section-line"></div>
+        </div>
+
+        @if (!Model.Lucrari.Any())
+        {
+            <div class="text-center py-5" style="opacity:0.5;">
+                <i class="bi bi-images" style="font-size:3rem; color:var(--accent);"></i>
+                <p class="mt-3 text-muted">Nu există lucrări adăugate momentan.</p>
+            </div>
+        }
+
+        <div class="row g-5">
+            @foreach (var lucrare in Model.Lucrari)
+            {
+                <div class="col-lg-6">
+                    <div style="background:white; border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+
+                        <!-- Slider beforeafter -->
+                        <div class="before-after-slider" id="slider-@lucrare.Id">
+
+                       
+                            <div class="ba-after">
+                                @if (!string.IsNullOrEmpty(lucrare.ImageAfter))
+                                {
+                                    <img src="@lucrare.ImageAfter" alt="După lucrare - @lucrare.Titlu" />
+                                }
+                                else
+                                {
+                                    <div class="ba-placeholder ba-placeholder-after">
+                                        <i class="bi bi-house-fill"></i>
+                                        <span>DUPĂ</span>
+                                    </div>
+                                }
+                                <div class="ba-label ba-label-after">DUPĂ ✓</div>
+                            </div>
+
+                           
+                            <div class="ba-before">
+                                @if (!string.IsNullOrEmpty(lucrare.ImageBefore))
+                                {
+                                    <img src="@lucrare.ImageBefore" alt="Înainte de lucrare - @lucrare.Titlu" />
+                                }
+                                else
+                                {
+                                    <div class="ba-placeholder ba-placeholder-before">
+                                        <i class="bi bi-house"></i>
+                                        <span>ÎNAINTE</span>
+                                    </div>
+                                }
+                                <div class="ba-label ba-label-before">ÎNAINTE</div>
+                            </div>
+
+                         
+                            <div class="ba-divider">
+                                <div class="ba-handle">
+                                    <i class="bi bi-chevron-left"></i>
+                                    <i class="bi bi-chevron-right"></i>
+                                </div>
+                            </div>
+
+                            <input type="range" class="ba-range" value="50" min="0" max="100"
+                                   oninput="updateSlider(this)" />
+                        </div>
+
+                     
+                        <div style="padding:1.25rem;">
+                            <h5 style="color:var(--primary); font-weight:700; margin-bottom:4px;">
+                                @lucrare.Titlu
+                            </h5>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <small class="text-muted">
+                                    <i class="bi bi-geo-alt me-1"></i>@lucrare.Locatie
+                                </small>
+                                <span class="work-badge">@lucrare.Categorie</span>
+                            </div>
+                            @if (!string.IsNullOrEmpty(lucrare.Descriere))
+                            {
+                                <p style="font-size:13px; color:var(--text-muted); margin:0;">
+                                    @lucrare.Descriere
+                                </p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+   
+        <div class="text-center mt-5">
+            <p style="color:var(--text-muted); margin-bottom:1rem;">
+                Vrei și tu o transformare ca acestea?
+            </p>
+            <a asp-page="/CereOferta" class="btn-primary-nt">
+                <i class="bi bi-envelope-fill me-2"></i> Cere ofertă gratuită
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <style>
+        .before-after-slider {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            cursor: col-resize;
+            user-select: none;
+        }
+
+        .ba-after, .ba-before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+            .ba-after img, .ba-before img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+        .ba-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 2.5rem;
+        }
+
+            .ba-placeholder span {
+                font-size: 14px;
+                font-weight: 700;
+                letter-spacing: 2px;
+            }
+
+        .ba-placeholder-before {
+            background: linear-gradient(135deg, #c9d6e3, #a8bfd4);
+            color: rgba(255,255,255,0.8);
+        }
+
+        .ba-placeholder-after {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: rgba(232,160,0,0.7);
+        }
+
+        .ba-before {
+            clip-path: inset(0 50% 0 0);
+            transition: clip-path 0.05s ease;
+        }
+
+        .ba-divider {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: white;
+            z-index: 10;
+            pointer-events: none;
+            transition: left 0.05s ease;
+            box-shadow: 0 0 8px rgba(0,0,0,0.4);
+        }
+
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            font-size: 13px;
+            color: var(--primary);
+        }
+
+        .ba-label {
+            position: absolute;
+            top: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            z-index: 5;
+        }
+
+        .ba-label-before {
+            left: 12px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+        }
+
+        .ba-label-after {
+            right: 12px;
+            background: var(--accent);
+            color: white;
+        }
+
+        .ba-range {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: col-resize;
+            z-index: 20;
+            margin: 0;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        function updateSlider(input) {
+            const container = input.closest('.before-after-slider');
+            const val = input.value;
+
+            const before = container.querySelector('.ba-before');
+            const divider = container.querySelector('.ba-divider');
+
+            before.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+            divider.style.left = val + '%';
+        }
+
+        document.querySelectorAll('.ba-range').forEach(input => {
+            updateSlider(input);
+        });
+    </script>
+}

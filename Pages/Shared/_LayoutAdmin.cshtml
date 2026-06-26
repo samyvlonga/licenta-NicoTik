@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — NicoTik Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/nicotik.css" asp-append-version="true" />
+    <style>
+        body { background: #f0f2f5; }
+        .admin-layout { display: flex; min-height: 100vh; }
+        .admin-main { flex: 1; padding: 2rem; max-width: calc(100vw - 240px); }
+    </style>
+</head>
+<body>
+<div class="admin-layout">
+
+ 
+    <div class="admin-sidebar" style="width:240px; min-width:240px;">
+    
+        <div class="d-flex align-items-center gap-2 mb-4 pb-3" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div class="logo-box" style="width:34px; height:34px; font-size:12px;">NT</div>
+            <span class="logo-text" style="font-size:15px;"><span>Nico</span>Tik</span>
+            <span style="color:rgba(255,255,255,0.4); font-size:11px; background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:10px; margin-left:auto;">Admin</span>
+        </div>
+
+        <h6>General</h6>
+        <a asp-page="/Admin/Index" class="admin-nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Admin/Index" ? "active" : "")">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+
+        <h6>Conținut</h6>
+        <a asp-page="/Admin/Cereri" class="admin-nav-link @(ViewContext.RouteData.Values["page"]?.ToString()?.Contains("Cereri") == true ? "active" : "")">
+            <i class="bi bi-envelope"></i> Cereri ofertă
+        </a>
+        <a asp-page="/Admin/Lucrari" class="admin-nav-link @(ViewContext.RouteData.Values["page"]?.ToString()?.Contains("Lucrari") == true ? "active" : "")">
+            <i class="bi bi-images"></i> Lucrări realizate
+        </a>
+            <a asp-page="/Admin/BeforeAfterAdmin" class="admin-nav-link">
+                <i class="bi bi-arrow-left-right"></i> Before &amp; After
+            </a>
+        <a asp-page="/Admin/TestimonialeAdmin" class="admin-nav-link">
+            <i class="bi bi-star"></i> Testimoniale
+        </a>
+            <a asp-page="/Admin/Produse" class="...">
+                <i class="bi bi-box-seam me-2"></i>Produse magazin
+            </a>
+            <a asp-page="/Admin/Comenzi" class="...">
+                <i class="bi bi-receipt me-2"></i>Comenzi
+            </a>
+
+        <h6>Sistem</h6>
+        <a asp-page="/Index" class="admin-nav-link" target="_blank">
+            <i class="bi bi-box-arrow-up-right"></i> Vezi site-ul
+        </a>
+            <h6>Cont</h6>
+            <a asp-page="/Logout" class="admin-nav-link" style="color:#ff6b6b;">
+                <i class="bi bi-box-arrow-right"></i> Deconectare
+            </a>
+    </div>
+
+
+    <div class="admin-main">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 p-3"
+             style="background:#fff; border-radius:10px; border:1px solid var(--border);">
+            <h6 class="m-0" style="color:var(--text-muted); font-size:13px;">
+                <i class="bi bi-house me-1"></i>
+                Admin / @ViewData["Title"]
+            </h6>
+            <a asp-page="/Index" class="btn-primary-nt" style="padding:6px 16px; font-size:13px;">
+                <i class="bi bi-house-fill me-1"></i> Site principal
+            </a>
+        </div>
+
+        @RenderBody()
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,101 @@
+@page "/Admin"
+@model NicoTik.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin — Dashboard";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="color:var(--primary); font-weight:700;">Dashboard</h2>
+    <span style="color:var(--text-muted); font-size:14px;">
+        <i class="bi bi-calendar3 me-1"></i>@DateTime.Now.ToString("dd MMMM yyyy")
+    </span>
+</div>
+
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.25rem; border-left:4px solid var(--accent);">
+            <div style="font-size:2rem; font-weight:700; color:var(--primary);">@Model.TotalCereri</div>
+            <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                <i class="bi bi-envelope me-1"></i>Total cereri ofertă
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.25rem; border-left:4px solid #dc3545;">
+            <div style="font-size:2rem; font-weight:700; color:#dc3545;">@Model.CereriNezolvate</div>
+            <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                <i class="bi bi-clock me-1"></i>Cereri nerezolvate
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.25rem; border-left:4px solid #198754;">
+            <div style="font-size:2rem; font-weight:700; color:#198754;">@Model.TotalLucrari</div>
+            <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                <i class="bi bi-images me-1"></i>Lucrări în portofoliu
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.25rem; border-left:4px solid #0d6efd;">
+            <div style="font-size:2rem; font-weight:700; color:#0d6efd;">@Model.TotalTestimoniale</div>
+            <div style="color:var(--text-muted); font-size:13px; margin-top:4px;">
+                <i class="bi bi-star me-1"></i>Testimoniale
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.5rem;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 style="color:var(--primary); font-weight:600; margin:0;">Cereri ofertă recente</h5>
+        <a asp-page="/Admin/Cereri" style="color:var(--accent); font-size:13px;">
+            Vezi toate <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover" style="font-size:14px;">
+            <thead style="background:var(--light-bg);">
+                <tr>
+                    <th>Nume</th>
+                    <th>Telefon</th>
+                    <th>Serviciu</th>
+                    <th>Localitate</th>
+                    <th>Data</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.CereriRecente)
+                {
+                    <tr>
+                        <td><strong>@c.Nume</strong></td>
+                        <td><a href="tel:@c.Telefon">@c.Telefon</a></td>
+                        <td>@c.TipServiciu</td>
+                        <td>@c.Localitate</td>
+                        <td>@c.DataTrimitere.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            @if (c.EsteRezolvat)
+                            {
+                                <span class="badge bg-success">Rezolvat</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Nou</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (!Model.CereriRecente.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-3">Nu există cereri încă.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,173 @@
+@page
+@model NicoTik.Pages.Admin.CereriModel
+@{
+    ViewData["Title"] = "Cereri ofertă";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="color:var(--primary); font-weight:700;">Cereri ofertă</h2>
+    <span style="background:rgba(220,53,69,0.1); color:#dc3545; font-size:13px; padding:5px 14px; border-radius:20px;">
+        @Model.CereriNezolvate nerezolvate
+    </span>
+</div>
+
+<div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.5rem;">
+    @if (!Model.Cereri.Any())
+    {
+        <div class="text-center text-muted py-5">
+            <i class="bi bi-inbox" style="font-size:3rem; opacity:0.3;"></i>
+            <p class="mt-2">Nu există cereri de ofertă încă.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle" style="font-size:14px;">
+                <thead style="background:var(--light-bg);">
+                    <tr>
+                        <th>#</th>
+                        <th>Client</th>
+                        <th>Contact</th>
+                        <th>Serviciu</th>
+                        <th>Localitate</th>
+                        <th>Suprafață</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                        <th>Acțiuni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model.Cereri)
+                    {
+                        <tr>
+                            <td style="color:var(--text-muted);">@c.Id</td>
+                            <td><strong>@c.Nume</strong></td>
+                            <td>
+                                <a href="tel:@c.Telefon" style="display:block;">
+                                    <i class="bi bi-telephone me-1"></i>@c.Telefon
+                                </a>
+                                <a href="mailto:@c.Email" style="font-size:12px; color:var(--text-muted);">
+                                    @c.Email
+                                </a>
+                            </td>
+                            <td>@c.TipServiciu</td>
+                            <td>@c.Localitate</td>
+                            <td>@(c.Suprafata.HasValue ? c.Suprafata + " mp" : "-")</td>
+                            <td>@c.DataTrimitere.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                @if (c.EsteRezolvat)
+                                {
+                                    <span class="badge bg-success">Rezolvat</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Nou</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    
+                                    <button class="btn btn-sm btn-outline-secondary"
+                                            title="Detalii"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalDetalii"
+                                            data-id="@c.Id"
+                                            data-nume="@c.Nume"
+                                            data-telefon="@c.Telefon"
+                                            data-email="@c.Email"
+                                            data-serviciu="@c.TipServiciu"
+                                            data-localitate="@c.Localitate"
+                                            data-suprafata="@c.Suprafata"
+                                            data-descriere="@c.Descriere"
+                                            data-data="@c.DataTrimitere.ToString("dd.MM.yyyy HH:mm")"
+                                            data-rezolvat="@c.EsteRezolvat.ToString().ToLower()">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    
+                                    <form method="post" asp-page-handler="ToggleRezolvat">
+                                        <input type="hidden" name="id" value="@c.Id" />
+                                        <button type="submit" class="btn btn-sm @(c.EsteRezolvat ? "btn-outline-warning" : "btn-outline-success")"
+                                                title="@(c.EsteRezolvat ? "Marchează ca nerezolvat" : "Marchează ca rezolvat")">
+                                            <i class="bi @(c.EsteRezolvat ? "bi-arrow-counterclockwise" : "bi-check-lg")"></i>
+                                        </button>
+                                    </form>
+                                    
+                                    <form method="post" asp-page-handler="Sterge" onsubmit="return confirm('Ești sigur că vrei să ștergi această cerere?')">
+                                        <input type="hidden" name="id" value="@c.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Șterge">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+
+<div class="modal fade" id="modalDetalii" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius:16px; overflow:hidden;">
+            <div class="modal-header" style="background:var(--primary); border:none;">
+                <h5 class="modal-title text-white">Detalii cerere ofertă</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-3" style="font-size:14px;">
+                    <div class="col-6">
+                        <div style="color:var(--text-muted); font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Client</div>
+                        <div id="d-nume" style="font-weight:600;"></div>
+                    </div>
+                    <div class="col-6">
+                        <div style="color:var(--text-muted); font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Data</div>
+                        <div id="d-data"></div>
+                    </div>
+                    <div class="col-6">
+                        <div style="color:var(--text-muted); font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Telefon</div>
+                        <div><a id="d-telefon" href="#"></a></div>
+                    </div>
+                    <div class="col-6">
+                        <div style="color:var(--text-muted); font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Email</div>
+                        <div><a id="d-email" href="#"></a></div>
+                    </div>
+                    <div class="col-6">
+                        <div style="color:var(--text-muted); font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Serviciu</div>
+                        <div id="d-serviciu"></div>
+                    </div>
+                    <div class="col-6">
+                        <div style="color:var(--text-muted); font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Localitate</div>
+                        <div id="d-localitate"></div>
+                    </div>
+                    <div class="col-12">
+                        <div style="color:var(--text-muted); font-size:11px; text-transform:uppercase; letter-spacing:0.5px;">Descriere proiect</div>
+                        <div id="d-descriere" style="background:var(--light-bg); border-radius:8px; padding:10px; margin-top:4px; min-height:60px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.getElementById('modalDetalii').addEventListener('show.bs.modal', function (e) {
+        const b = e.relatedTarget;
+        document.getElementById('d-nume').textContent = b.dataset.nume;
+        document.getElementById('d-data').textContent = b.dataset.data;
+        const tel = document.getElementById('d-telefon');
+        tel.textContent = b.dataset.telefon;
+        tel.href = 'tel:' + b.dataset.telefon;
+        const email = document.getElementById('d-email');
+        email.textContent = b.dataset.email;
+        email.href = 'mailto:' + b.dataset.email;
+        document.getElementById('d-serviciu').textContent = b.dataset.serviciu;
+        document.getElementById('d-localitate').textContent = b.dataset.localitate;
+        document.getElementById('d-descriere').textContent = b.dataset.descriere || '—';
+    });
+</script>
+}

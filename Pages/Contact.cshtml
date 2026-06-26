@@ -1,0 +1,148 @@
+@page
+@model NicoTik.Pages.ContactModel
+@{
+    ViewData["Title"] = "Contact";
+    ViewData["Description"] = "Contactează NicoTik pentru o ofertă de fațadă. Suntem în Cluj-Napoca. Telefon: 0712 345 678.";
+}
+
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-telephone-fill me-2" style="color:var(--accent)"></i>Contact</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="/Index">Acasă</a></li>
+                <li class="breadcrumb-item active">Contact</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-5">
+
+
+            <div class="col-lg-5">
+                <div class="contact-info-box">
+                    <h4><i class="bi bi-geo-alt-fill me-2"></i>Informații de contact</h4>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h6>Telefon</h6>
+                            <p><a href="tel:+40712345678">0728700424</a></p>
+                            <p style="font-size:12px; color:rgba(255,255,255,0.5);">Lun–Vin: 08:00 – 18:00</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h6>Email</h6>
+                            <p><a href="mailto:office@nicotik.ro">office@nicotik.ro</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h6>Adresă</h6>
+                            <p>Radauti, Jud. Suceava<br />România</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <h6>Program</h6>
+                            <p>
+                                Luni – Vineri: 09:00 – 18:00<br />
+                                Sâmbătă: 09:00 – 14:00<br />
+                                <span style="color:rgba(255,255,255,0.5); font-size:13px;">Duminică: închis</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: rgba(255,255,255,0.15); margin: 1.5rem 0;" />
+
+                    <h5 style="color:#fff; font-size:14px; margin-bottom:12px;">Urmărește-ne</h5>
+                    <div class="d-flex gap-2">
+                        <a href="https://facebook.com" target="_blank" class="social-link">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-link">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" class="social-link">
+                            <i class="bi bi-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-lg-7">
+                <h3 style="color:var(--primary); font-weight:700; margin-bottom:1.5rem;">Trimite-ne un mesaj</h3>
+
+                @if (Model.TrimisSuccess)
+                {
+                    <div class="alert alert-success-nt mb-4">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <strong>Mesajul tău a fost trimis!</strong> Te vom contacta în cel mai scurt timp.
+                    </div>
+                }
+
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3" style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Nume" class="form-label fw-semibold"></label>
+                            <input asp-for="Nume" class="form-control" placeholder="Numele tău" />
+                            <span asp-validation-for="Nume" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label fw-semibold"></label>
+                            <input asp-for="Email" class="form-control" placeholder="email@exemplu.ro" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Subiect" class="form-label fw-semibold"></label>
+                            <input asp-for="Subiect" class="form-control" placeholder="Despre ce este vorba?" />
+                            <span asp-validation-for="Subiect" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Mesaj" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Mesaj" class="form-control" rows="5" placeholder="Scrie mesajul tău aici..."></textarea>
+                            <span asp-validation-for="Mesaj" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn-submit-nt" style="background:var(--primary);">
+                                <i class="bi bi-send-fill me-2"></i> Trimite mesajul
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GOOGLE MAPS -->
+<div style="width:100%; height:380px; background:#e9ecef; position:relative;">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d21600!2d25.9197!3d47.8456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4734f8b6e3b3b3b3%3A0x1234567890abcdef!2sR%C4%83d%C4%83u%C8%9Bi%2C%20Suceava!5e0!3m2!1sro!2sro!4v1700000000000!5m2!1sro!2sro"
+        width="100%"
+        height="380"
+        style="border:0; display:block;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="NicoTik - Locație Cluj-Napoca">
+    </iframe>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

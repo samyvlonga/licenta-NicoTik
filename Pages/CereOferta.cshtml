@@ -1,0 +1,174 @@
+@page
+@model NicoTik.Pages.CereOfertaModel
+@{
+    ViewData["Title"] = "Cerere ofertă";
+    ViewData["Description"] = "Solicită o ofertă gratuită pentru fațada casei tale. NicoTik te contactează în 24 de ore.";
+}
+
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-envelope-fill me-2" style="color:var(--accent)"></i>Cerere ofertă gratuită</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="/Index">Acasă</a></li>
+                <li class="breadcrumb-item active">Cerere ofertă</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-5 justify-content-center">
+
+            
+            <div class="col-lg-4">
+                <div class="contact-info-box">
+                    <h4><i class="bi bi-info-circle me-2"></i>Cum funcționează?</h4>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">1️⃣</div>
+                        <div>
+                            <h6>Completezi formularul</h6>
+                            <p>Descrie pe scurt ce lucrare dorești și unde se află proprietatea.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">2️⃣</div>
+                        <div>
+                            <h6>Te contactăm în 24h</h6>
+                            <p>Un specialist NicoTik te sună pentru a stabili o vizită gratuită.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">3️⃣</div>
+                        <div>
+                            <h6>Primești oferta</h6>
+                            <p>Oferta detaliată, cu prețuri clare și fără costuri ascunse.</p>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: rgba(255,255,255,0.15); margin: 1.5rem 0;" />
+
+                    <div class="contact-item">
+                        <div class="contact-icon" style="font-size:16px;">📞</div>
+                        <div>
+                            <h6>Sau sună direct</h6>
+                            <p><a href="tel:+40712345678" style="color:var(--accent); font-size:1.1rem; font-weight:600;">0712 345 678</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+          
+            <div class="col-lg-7">
+
+                @if (Model.TrimisSuccess)
+                {
+                    <div class="alert alert-success-nt mb-4">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <strong>Cererea ta a fost trimisă cu succes!</strong> Te vom contacta în maxim 24 de ore.
+                    </div>
+                }
+
+                <h3 style="color:var(--primary); font-weight:700; margin-bottom:1.5rem;">
+                    Completează formularul de ofertă
+                </h3>
+
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3" style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+                    <div class="row g-3">
+                       
+                        <div class="col-md-6">
+                            <label asp-for="Cerere.Nume" class="form-label fw-semibold"></label>
+                            <input asp-for="Cerere.Nume" class="form-control" placeholder="ex: Ion Popescu" />
+                            <span asp-validation-for="Cerere.Nume" class="text-danger small"></span>
+                        </div>
+
+                        
+                        <div class="col-md-6">
+                            <label asp-for="Cerere.Telefon" class="form-label fw-semibold"></label>
+                            <input asp-for="Cerere.Telefon" class="form-control" placeholder="07XX XXX XXX" />
+                            <span asp-validation-for="Cerere.Telefon" class="text-danger small"></span>
+                        </div>
+
+                       
+                        <div class="col-12">
+                            <label asp-for="Cerere.Email" class="form-label fw-semibold"></label>
+                            <input asp-for="Cerere.Email" class="form-control" placeholder="email@exemplu.ro" />
+                            <span asp-validation-for="Cerere.Email" class="text-danger small"></span>
+                        </div>
+
+                      
+                        <div class="col-md-6">
+                            <label asp-for="Cerere.TipServiciu" class="form-label fw-semibold"></label>
+                            <select asp-for="Cerere.TipServiciu" class="form-select">
+                                <option value="">-- Selectează --</option>
+                                <option>Tencuială decorativă</option>
+                                <option>Termoizolație fațadă</option>
+                                <option>Placaj piatră naturală</option>
+                                <option>Vopsitorie exterioară</option>
+                                <option>Glafuri & profile</option>
+                                <option>Pachet complet fațadă</option>
+                                <option>Altele</option>
+                            </select>
+                            <span asp-validation-for="Cerere.TipServiciu" class="text-danger small"></span>
+                        </div>
+
+                       
+                        <div class="col-md-6">
+                            <label asp-for="Cerere.Localitate" class="form-label fw-semibold"></label>
+                            <input asp-for="Cerere.Localitate" class="form-control" placeholder="ex: Cluj-Napoca" />
+                            <span asp-validation-for="Cerere.Localitate" class="text-danger small"></span>
+                        </div>
+
+                       
+                        <div class="col-md-6">
+                            <label asp-for="Cerere.Suprafata" class="form-label fw-semibold">
+                                Suprafață aproximativă (mp) <small class="text-muted fw-normal">- opțional</small>
+                            </label>
+                            <input asp-for="Cerere.Suprafata" class="form-control" placeholder="ex: 250" type="number" />
+                            <span asp-validation-for="Cerere.Suprafata" class="text-danger small"></span>
+                        </div>
+
+
+                        <div class="col-12">
+                            <label asp-for="Cerere.Descriere" class="form-label fw-semibold">
+                                Descrie proiectul tău <small class="text-muted fw-normal">- opțional</small>
+                            </label>
+                            <textarea asp-for="Cerere.Descriere" class="form-control" rows="4"
+                                      placeholder="Ex: Casă individuală P+1, doresc termoizolație + tencuială decorativă granulat bej. Există deja vechea tencuială ce trebuie îndepărtată."></textarea>
+                            <span asp-validation-for="Cerere.Descriere" class="text-danger small"></span>
+                        </div>
+
+                       
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="gdpr" required />
+                                <label class="form-check-label text-muted small" for="gdpr">
+                                    Sunt de acord cu <a asp-page="/Confidentialitate">politica de confidențialitate</a>
+                                    și procesarea datelor mele în scopul primirii unei oferte. *
+                                </label>
+                            </div>
+                        </div>
+
+                       
+                        <div class="col-12 mt-2">
+                            <button type="submit" class="btn-submit-nt">
+                                <i class="bi bi-send-fill me-2"></i> Trimite cererea de ofertă
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

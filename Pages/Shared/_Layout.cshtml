@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="@ViewData["Description"] ?? "NicoTik - Soluții profesionale de fațade rezidențiale în Cluj. Tencuieli decorative, termoizolație, placaje piatră."" />
+    <title>@ViewData["Title"] - NicoTik Fațade</title>
+
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <!-- icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <!-- css-->
+    <link rel="stylesheet" href="~/css/nicotik.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-nicotik">
+        <div class="container">
+            <a class="navbar-brand" asp-page="/Index">
+                <img src="~/images/logo.png" alt="NicoTik" style="height:60px;" />
+                <span style="color: white; font-size: 20px; font-weight: 600; margin-left: 8px;">NicoTik</span>
+                <a asp-page="/Login" style="color:rgba(255,255,255,0.5); font-size:11px; text-decoration:none; letter-spacing:0.5px;">
+                    <i class="bi bi-person-circle me-1"></i>Admin
+                </a>
+
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarMain" aria-controls="navbarMain"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" ? "active" : "")"
+                           asp-page="/Index">Acasă</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Servicii" ? "active" : "")"
+                           asp-page="/Servicii">Servicii</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/LucrariRealizate" ? "active" : "")"
+                           asp-page="/LucrariRealizate">Lucrări realizate</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/GalerieBeforeAfter">
+                            <i class="bi bi-arrow-left-right me-1"></i> Before &amp; After
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-page="/Calculator">
+                            <i class="bi bi-calculator me-1"></i> Calculator preț
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/DespreNoi" ? "active" : "")"
+                           asp-page="/DespreNoi">Despre noi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Contact" ? "active" : "")"
+                           asp-page="/Contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Magazine" ? "active" : "")"
+                           asp-page="/Magazine">
+                            <i class="bi bi-shop me-1"></i> Magazin
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn-oferta nav-link rounded" asp-page="/CereOferta">
+                            <i class="bi bi-envelope-fill me-1"></i> Cere ofertă
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <main>
+        @RenderBody()
+    </main>
+
+
+    <footer class="footer-nicotik">
+        <div class="container">
+            <div class="row g-4">
+
+        
+                <div class="col-lg-4">
+                    <div class="footer-logo">
+                        <img src="~/images/logo.png" alt="NicoTik" style="height:60px;" />
+                        <span style="color: white; font-size: 20px; font-weight: 600; margin-left: 8px;">NicoTik</span>
+                    </div>
+                    <p>
+                        Soluții complete de fațade rezidențiale, executate cu materiale certificate
+                        și echipă calificată. Lucrari in Suceava si imprejurimi!
+                    </p>
+                    <div class="mt-3">
+                        <a href="https://facebook.com" target="_blank" class="social-link" title="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-link" title="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" class="social-link" title="TikTok">
+                            <i class="bi bi-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+         
+                <div class="col-lg-2 col-6">
+                    <h5>Navigare</h5>
+                    <ul>
+                        <li><a asp-page="/Index">Acasă</a></li>
+                        <li><a asp-page="/Servicii">Servicii</a></li>
+                        <li><a asp-page="/LucrariRealizate">Lucrări realizate</a></li>
+                        <li><a asp-page="/DespreNoi">Despre noi</a></li>
+                        <li><a asp-page="/Contact">Contact</a></li>
+                        <li><a asp-page="/CereOferta">Cere ofertă</a></li>
+                    </ul>
+                </div>
+
+         
+                <div class="col-lg-3 col-6">
+                    <h5>Servicii</h5>
+                    <ul>
+                        <li><a asp-page="/Servicii">Tencuieli decorative</a></li>
+                        <li><a asp-page="/Servicii">Termoizolație fațadă</a></li>
+                        <li><a asp-page="/Servicii">Placaje piatră naturală</a></li>
+                        <li><a asp-page="/Servicii">Vopsitorii exterioare</a></li>
+                        <li><a asp-page="/Servicii">Glafuri &amp; profile</a></li>
+                        <li><a asp-page="/Servicii">Consultanță gratuită</a></li>
+                    </ul>
+                </div>
+
+           
+                <div class="col-lg-3">
+                    <h5>Contact</h5>
+                    <ul>
+                        <li>
+                            <a href="tel:+40712345678">
+                                <i class="bi bi-telephone-fill me-2" style="color: var(--accent)"></i>
+                                0728 700 424
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:office@nicotik.ro">
+                                <i class="bi bi-envelope-fill me-2" style="color: var(--accent)"></i>
+                                office@nicotik.ro
+                            </a>
+                        </li>
+                        <li style="color:#888; font-size:13px; margin-top: 6px;">
+                            <i class="bi bi-geo-alt-fill me-2" style="color: var(--accent)"></i>
+                            Radauti, Jud. Suceava 
+                        </li>
+                        <li style="color:#888; font-size:13px; margin-top: 6px;">
+                            <i class="bi bi-clock-fill me-2" style="color: var(--accent)"></i>
+                            Lun–Vin: 09:00 – 18:00
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+  
+        <div class="footer-bottom mt-4">
+            <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <p>&copy; @DateTime.Now.Year NicoTik SRL. Toate drepturile rezervate.</p>
+                <p>
+                    <a asp-page="/Confidentialitate" style="color:#555; font-size:12px; text-decoration:none;">
+                        Politică de confidențialitate
+                    </a>
+                    &nbsp;|&nbsp;
+                    <a asp-page="/Cookies" style="color:#555; font-size:12px; text-decoration:none;">
+                        Cookies
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+ 
+    <script src="~/js/nicotik.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

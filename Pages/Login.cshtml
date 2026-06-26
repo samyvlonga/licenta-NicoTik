@@ -1,0 +1,59 @@
+﻿@page
+@model NicoTik.Pages.LoginModel
+@{
+    ViewData["Title"] = "Autentificare Admin";
+    Layout = "_Layout";
+}
+
+<section class="section-pad" style="min-height:70vh; display:flex; align-items:center;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div style="background:white; border:1px solid var(--border); border-radius:16px; padding:2.5rem; box-shadow:0 8px 30px rgba(0,0,0,0.08);">
+
+                 
+                    <div class="text-center mb-4">
+                        <div class="logo-box mx-auto mb-3" style="width:52px; height:52px; font-size:18px;">NT</div>
+                        <h4 style="color:var(--primary); font-weight:700;">Panou administrare</h4>
+                        <p style="color:var(--text-muted); font-size:14px;">Autentifică-te pentru a continua</p>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger mb-3" style="font-size:14px; border-radius:8px;">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>@Model.ErrorMessage
+                        </div>
+                    }
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold"></label>
+                            <input asp-for="Email" class="form-control" placeholder="admin@nicotik.ro" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="Parola" class="form-label fw-semibold"></label>
+                            <input asp-for="Parola" class="form-control" type="password" placeholder="••••••••" />
+                            <span asp-validation-for="Parola" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input asp-for="TineMinte" class="form-check-input" type="checkbox" />
+                                <label asp-for="TineMinte" class="form-check-label" style="font-size:14px;">
+                                    Ține-mă minte
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit-nt">
+                            <i class="bi bi-box-arrow-in-right me-2"></i> Autentifică-te
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

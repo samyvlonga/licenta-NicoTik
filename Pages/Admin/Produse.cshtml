@@ -1,0 +1,275 @@
+@page
+@model NicoTik.Pages.Admin.ProduseModel
+@{
+    ViewData["Title"] = "Admin — Produse magazin";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0"><i class="bi bi-box-seam me-2"></i>Produse magazin</h4>
+    <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#modalAdaugaProdus">
+        <i class="bi bi-plus-circle me-1"></i>Adaugă produs
+    </button>
+</div>
+
+@if (TempData["Succes"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle me-2"></i>@TempData["Succes"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Eroare"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-x-circle me-2"></i>@TempData["Eroare"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Produs</th>
+                        <th>Categorie</th>
+                        <th>Brand</th>
+                        <th>Preț</th>
+                        <th>UM</th>
+                        <th>Stoc</th>
+                        <th>Status</th>
+                        <th>Acțiuni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Produse)
+                    {
+                        <tr class="@(p.Activ ? "" : "table-secondary text-muted")">
+                            <td class="align-middle">@p.Id</td>
+                            <td class="align-middle">
+                                <strong>@p.Nume</strong>
+                                @if (p.Recomandat)
+                                {
+                                    <span class="badge bg-warning text-dark ms-1" style="font-size:10px;">★ Recomandat</span>
+                                }
+                            </td>
+                            <td class="align-middle"><span class="badge bg-secondary">@p.Categorie</span></td>
+                            <td class="align-middle">@p.Brand</td>
+                            <td class="align-middle fw-semibold">@p.Pret.ToString("N2") lei</td>
+                            <td class="align-middle text-muted small">@p.UnitateMasura</td>
+                            <td class="align-middle">
+                                @if (p.Stoc == 0)
+                                {
+                                    <span class="badge bg-danger">0</span>
+                                }
+                                else if (p.Stoc <= 10)
+                                {
+                                    <span class="badge bg-warning text-dark">@p.Stoc</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">@p.Stoc</span>
+                                }
+                            </td>
+                            <td class="align-middle">
+                                @if (p.Activ)
+                                {
+                                    <span class="badge bg-success">Activ</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactiv</span>
+                                }
+                            </td>
+                            <td class="align-middle">
+                                <div class="d-flex gap-1">
+                                    
+                                    <button class="btn btn-xs btn-outline-primary btn-editeaza"
+                                            style="font-size:12px; padding:3px 8px;"
+                                            data-id="@p.Id"
+                                            data-nume="@p.Nume"
+                                            data-categorie="@p.Categorie"
+                                            data-brand="@p.Brand"
+                                            data-pret="@p.Pret.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+                                            data-um="@p.UnitateMasura"
+                                            data-stoc="@p.Stoc"
+                                            data-recomandat="@p.Recomandat.ToString().ToLower()"
+                                            data-activ="@p.Activ.ToString().ToLower()">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+
+                                   
+                                    <form method="post" asp-page-handler="ToggleActiv">
+                                        <input type="hidden" name="id" value="@p.Id" />
+                                        <button type="submit"
+                                                class="btn btn-xs @(p.Activ ? "btn-outline-warning" : "btn-outline-success")"
+                                                style="font-size:12px; padding:3px 8px;"
+                                                title="@(p.Activ ? "Dezactivează" : "Activează")">
+                                            <i class="bi @(p.Activ ? "bi-eye-slash" : "bi-eye")"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalAdaugaProdus" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Adaugă produs nou</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-page-handler="AdaugaProdus" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Nume produs *</label>
+                            <input name="Nume" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Categorie *</label>
+                            <select name="Categorie" class="form-select" required>
+                                <option value="">-- Alege --</option>
+                                <option>Tencuieli</option>
+                                <option>Termoizolatie</option>
+                                <option>Placaje</option>
+                                <option>Vopsele</option>
+                                <option>Profile si Glafuri</option>
+                                <option>Accesorii</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Brand / Producator</label>
+                            <input name="Brand" class="form-control" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Descriere *</label>
+                            <textarea name="Descriere" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Pret (lei) *</label>
+                            <input name="Pret" type="number" step="0.01" min="0" class="form-control" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Unitate de masura *</label>
+                            <input name="UnitateMasura" class="form-control" placeholder="ex: sac 25kg, mp, buc" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Stoc initial</label>
+                            <input name="Stoc" type="number" min="0" value="0" class="form-control" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Imagine produs</label>
+                            <input name="Imagine" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                            <small class="text-muted">Format acceptat: JPG, PNG, WEBP. Daca nu adaugi poza, se afiseaza pictograma categoriei.</small>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="Recomandat" id="chkRecomandat" value="true" />
+                                <label class="form-check-label" for="chkRecomandat">Produs recomandat (afisat in evidenta)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Anuleaza</button>
+                    <button type="submit" class="btn btn-success">Adauga produs</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalEditeazaProdus" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Editeaza produs</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-page-handler="EditeazaProdus" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input type="hidden" id="editId" name="Id" />
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Nume produs *</label>
+                            <input id="editNume" name="Nume" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Categorie *</label>
+                            <select id="editCategorie" name="Categorie" class="form-select" required>
+                                <option>Tencuieli</option>
+                                <option>Termoizolatie</option>
+                                <option>Placaje</option>
+                                <option>Vopsele</option>
+                                <option>Profile si Glafuri</option>
+                                <option>Accesorii</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Brand</label>
+                            <input id="editBrand" name="Brand" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Pret (lei) *</label>
+                            <input id="editPret" name="Pret" type="number" step="0.01" min="0" class="form-control" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Unitate de masura *</label>
+                            <input id="editUM" name="UnitateMasura" class="form-control" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Stoc</label>
+                            <input id="editStoc" name="Stoc" type="number" min="0" class="form-control" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Schimba imaginea produsului</label>
+                            <input name="Imagine" type="file" accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+                            <small class="text-muted">Lasa gol daca vrei sa pastrezi poza actuala. Formate: JPG, PNG, WEBP.</small>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input id="editRecomandat" class="form-check-input" type="checkbox" name="Recomandat" value="true" />
+                                <label class="form-check-label" for="editRecomandat">Produs recomandat</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Anuleaza</button>
+                    <button type="submit" class="btn btn-primary">Salveaza modificarile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+
+document.querySelectorAll('.btn-editeaza').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        document.getElementById('editId').value        = this.dataset.id;
+        document.getElementById('editNume').value      = this.dataset.nume;
+        document.getElementById('editCategorie').value = this.dataset.categorie;
+        document.getElementById('editBrand').value     = this.dataset.brand || '';
+        document.getElementById('editPret').value      = this.dataset.pret;
+        document.getElementById('editUM').value        = this.dataset.um;
+        document.getElementById('editStoc').value      = this.dataset.stoc;
+        document.getElementById('editRecomandat').checked = (this.dataset.recomandat === 'true');
+        new bootstrap.Modal(document.getElementById('modalEditeazaProdus')).show();
+    });
+});
+</script>
+}

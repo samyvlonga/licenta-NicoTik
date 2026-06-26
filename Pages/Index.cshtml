@@ -1,0 +1,288 @@
+@page
+@model NicoTik.Pages.IndexModel
+@{
+    ViewData["Title"] = "Acasă";
+    ViewData["Description"] = "NicoTik - Fațade profesionale pentru case. Tencuieli decorative, termoizolație, placaje piatră în Cluj-Napoca.";
+}
+
+
+<section class="hero-section" style="background-image: url('/images/coperta.jpg'); background-size: cover; background-position: center; background-blend-mode: overlay;">
+    <div class="container position-relative" style="z-index:1">
+        <div class="row">
+            <div class="col-lg-7">
+                <div style="background: rgba(0,0,0,0.45); backdrop-filter: blur(4px); border-radius: 16px; padding: 2rem 2.5rem; display: inline-block; max-width: 100%;">
+                    <span class="hero-badge">
+                    <i class="bi bi-star-fill me-1"></i> Fațade profesionale pentru Rezidenta TA!
+                </span>
+                <h1>
+                    Fațade care<br />
+                    <span>transformă</span> aspectul<br />
+                    casei tale
+                </h1>
+                <p>
+                    NicoTik oferă soluții complete de fațade rezidențiale. De la termoizolație la
+                    tencuieli decorative și placaje din piatră, cu materiale de cea mai inalta calitate și echipe specializate.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-page="/CereOferta" class="btn-primary-nt">
+                        <i class="bi bi-envelope-fill me-2"></i> Cere o ofertă gratuită
+                    </a>
+                    <a asp-page="/LucrariRealizate" class="btn-outline-nt">
+                        <i class="bi bi-images me-2"></i> Vezi lucrările noastre
+                    </a>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="stats-bar">
+    <div class="container">
+        <div class="row g-0">
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <span class="stat-num">120+</span>
+                    <span class="stat-label">Proiecte finalizate</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <span class="stat-num">18+</span>
+                    <span class="stat-label">Ani de experiență</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <span class="stat-num">100%</span>
+                    <span class="stat-label">Clienți mulțumiți</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-item">
+                    <span class="stat-num">10 ani</span>
+                    <span class="stat-label">Garanție lucrări</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="section-pad">
+    <div class="container">
+        <div class="section-title">
+            <h2>Serviciile noastre</h2>
+            <p>Soluții complete de fațade pentru orice tip de imobil rezidențial</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="row g-4">
+            @foreach (var serviciu in Model.Servicii)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi @serviciu.Iconita" style="font-size:1.6rem; color:var(--accent)"></i>
+                        </div>
+                        <h4>@serviciu.Titlu</h4>
+                        <p>@serviciu.DescriereScurta</p>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a asp-page="/Servicii" class="btn-primary-nt">
+                Vezi toate serviciile <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<section class="section-pad bg-light-nt">
+    <div class="container">
+        <div class="section-title">
+            <h2>Lucrări realizate</h2>
+            <p>O selecție din portofoliul nostru de proiecte finalizate</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="row g-4">
+            @foreach (var lucrare in Model.LucrariRecente)
+            {
+                <div class="col-md-4">
+                    <div class="work-card">
+                        @if (!string.IsNullOrEmpty(lucrare.ImagePath))
+                        {
+                            <img src="@lucrare.ImagePath" class="work-img" alt="@lucrare.Titlu" />
+                        }
+                        else
+                        {
+                            <div class="work-img-placeholder">
+                                <i class="bi bi-house-fill"></i>
+                            </div>
+                        }
+                        <div class="work-info">
+                            <h5>@lucrare.Titlu</h5>
+                            <small><i class="bi bi-geo-alt me-1"></i>@lucrare.Locatie</small>
+                            <br />
+                            <span class="work-badge">@lucrare.Categorie</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a asp-page="/LucrariRealizate" class="btn-primary-nt">
+                Vezi toate lucrările <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div style="border-radius:16px; overflow:hidden; height:320px;">
+                    <img src="~/images/coverr.png" style="width:100%; height:100%; object-fit:cover; object-position:center;" alt="Echipa NicoTik" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="hero-badge" style="background:rgba(232,160,0,0.1); border-color:rgba(232,160,0,0.3); color:var(--accent);">
+                    Despre noi
+                </span>
+                <h2 class="mt-3 mb-3" style="font-size:2rem; font-weight:700; color:var(--primary);">
+                    Peste 18 ani de excelență în fațade rezidențiale
+                </h2>
+                <p style="color:var(--text-muted);">
+                    Suntem o echipă specializată în execuția fațadelor rezidențiale, cu expertiză dovedită în
+                    termoizolații, tencuieli decorative și placaje. Lucrăm cu materiale de top și aplicăm
+                    standarde înalte de calitate pentru fiecare lucrare.
+                </p>
+                <div class="mt-4">
+                    <div class="value-item">
+                        <div class="value-check"><span>✓</span></div>
+                        <div>
+                            <h6>Materiale certificate și garantate</h6>
+                            <p>Folosim exclusiv materiale de la producători europeni certificați.</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-check"><span>✓</span></div>
+                        <div>
+                            <h6>Echipă proprie calificată</h6>
+                            <p>Nu subcontractăm — executăm cu propria echipă de muncitori specializați.</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <div class="value-check"><span>✓</span></div>
+                        <div>
+                            <h6>Garanție 10 ani pe lucrări</h6>
+                            <p>Stăm în spatele fiecărei lucrări cu garanție documentată.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a asp-page="/DespreNoi" class="btn-primary-nt">
+                        Află mai multe <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="section-pad bg-light-nt">
+    <div class="container">
+        <div class="section-title">
+            <h2>Cum lucrăm</h2>
+            <p>Un proces simplu și transparent, de la prima discuție până la predare</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h5>Consultanță gratuită</h5>
+                    <p>Venim la tine, măsurăm și discutăm cerințele proiectului.</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h5>Ofertă detaliată</h5>
+                    <p>Primești o ofertă clară cu materiale, prețuri și termen de execuție.</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h5>Execuție profesională</h5>
+                    <p>Echipa noastră lucrează ordonat, respectând termenele agreate.</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h5>Predare & garanție</h5>
+                    <p>Verificăm împreună și emitem certificatul de garanție 10 ani.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="section-pad">
+    <div class="container">
+        <div class="section-title">
+            <h2>Ce spun clienții noștri</h2>
+            <p>Experiențele reale ale oamenilor care au ales NicoTik</p>
+            <div class="section-line"></div>
+        </div>
+        <div class="row g-4">
+            @foreach (var t in Model.Testimoniale)
+            {
+                <div class="col-md-4">
+                    <div class="testi-card">
+                        <div class="testi-stars">
+                            @for (int i = 0; i < t.Rating; i++)
+                            {
+                                <i class="bi bi-star-fill"></i>
+                            }
+                        </div>
+                        <p>"@t.TextRecenzie"</p>
+                        <div class="testi-author">@t.NumeClient</div>
+                        @if (!string.IsNullOrEmpty(t.LocalitateClient))
+                        {
+                            <div class="testi-location">
+                                <i class="bi bi-geo-alt me-1"></i>@t.LocalitateClient
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+
+<section class="oferta-section">
+    <div class="container text-center">
+        <h2 class="mb-3">Vrei o fațadă nouă pentru casa ta?</h2>
+        <p class="mb-4" style="font-size:1.05rem;">
+            Contactează-ne astăzi și primești o ofertă gratuită în maxim 24 de ore.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a asp-page="/CereOferta" class="btn-primary-nt">
+                <i class="bi bi-envelope-fill me-2"></i> Cere ofertă gratuită
+            </a>
+            <a href="tel:+40712345678" class="btn-outline-nt">
+                <i class="bi bi-telephone-fill me-2"></i> 0728 700 424
+            </a>
+        </div>
+    </div>
+</section>

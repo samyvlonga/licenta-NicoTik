@@ -1,0 +1,155 @@
+@page
+@model NicoTik.Pages.ServiciiModel
+@{
+    ViewData["Title"] = "Servicii";
+    ViewData["Description"] = "Servicii complete de fațade: tencuieli decorative, termoizolație, placaje piatră, vopsitorii exterioare. Cluj-Napoca și județele limitrofe.";
+}
+
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-tools me-2" style="color:var(--accent)"></i>Serviciile noastre</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="/Index">Acasă</a></li>
+                <li class="breadcrumb-item active">Servicii</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="section-pad bg-light-nt">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 style="color:var(--primary); font-weight:700;">Soluții complete pentru fațada casei tale</h2>
+                <p style="color:var(--text-muted); font-size:1.05rem; margin-top:12px;">
+                    De la consultanță inițială și alegerea materialelor până la execuție și garanție,
+                    NicoTik acoperă tot ce ai nevoie pentru o fațadă impecabilă.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="section-pad">
+    <div class="container">
+
+
+        <div class="row align-items-center g-5 mb-5 pb-5" style="border-bottom: 1px solid var(--border);">
+            <div class="col-lg-6">
+                <img src="~/images/tencuiala.png" style="width:100%; height:280px; object-fit:cover; border-radius:16px;" alt="Tencuieli decorative" />
+            </div>
+            <div class="col-lg-6">
+                <div class="service-icon mb-3">
+                    <i class="bi bi-brush" style="font-size:1.6rem; color:var(--accent)"></i>
+                </div>
+                <h3 style="color:var(--primary); font-weight:700;">Tencuieli decorative</h3>
+                <p style="color:var(--text-muted);">
+                    Oferim o gamă variată de tencuieli decorative exterioare: granulat, scoarță de copac,
+                    mozaic și tencuieli structurate — în sute de culori și texturi.
+                </p>
+                <ul style="color:var(--text-muted); padding-left: 1.2rem; line-height: 2;">
+                    <li>Tencuieli granulat fin și grosier</li>
+                    <li>Tencuieli tip scoarță de copac</li>
+                    <li>Tencuieli mozaic (marmură)</li>
+                    <li>Culori personalizate RAL sau NCS</li>
+                    <li>Rezistente la UV și intemperii</li>
+                </ul>
+                <a asp-page="/CereOferta" class="btn-primary-nt mt-3">Cere ofertă pentru tencuieli</a>
+            </div>
+        </div>
+
+
+        <div class="row align-items-center g-5 mb-5 pb-5 flex-lg-row-reverse" style="border-bottom: 1px solid var(--border);">
+            <div class="col-lg-6">
+                <img src="~/images/termoizolatie.png" style="width:100%; height:280px; object-fit:cover; border-radius:16px;" alt="Termoizolație fațadă" />
+            </div>
+            <div class="col-lg-6">
+                <div class="service-icon mb-3">
+                    <i class="bi bi-layers" style="font-size:1.6rem; color:var(--accent)"></i>
+                </div>
+                <h3 style="color:var(--primary); font-weight:700;">Termoizolație fațadă</h3>
+                <p style="color:var(--text-muted);">
+                    Sisteme complete de termoizolație (ETICS) cu polistiren expandat, polistiren grafitat
+                    sau vată minerală — conforme cu normele termice în vigoare.
+                </p>
+                <ul style="color:var(--text-muted); padding-left: 1.2rem; line-height: 2;">
+                    <li>Polistiren expandat EPS 80/100</li>
+                    <li>Polistiren grafitat (performanță sporită)</li>
+                    <li>Vată minerală (neinflamabilă)</li>
+                    <li>Plase armate Vertex/Baumit</li>
+                    <li>Certificare energetică inclusă (opțional)</li>
+                </ul>
+                <a asp-page="/CereOferta" class="btn-primary-nt mt-3">Cere ofertă termoizolație</a>
+            </div>
+        </div>
+
+        <div class="row align-items-center g-5 mb-5 pb-5" style="border-bottom: 1px solid var(--border);">
+            <div class="col-lg-6">
+                <img src="~/images/placaj.png" style="width:100%; height:280px; object-fit:cover; border-radius:16px;" alt="Placaj piatră naturală" />
+            </div>
+            <div class="col-lg-6">
+                <div class="service-icon mb-3">
+                    <i class="bi bi-grid-3x3" style="font-size:1.6rem; color:var(--accent)"></i>
+                </div>
+                <h3 style="color:var(--primary); font-weight:700;">Placaje piatră naturală & reconstituită</h3>
+                <p style="color:var(--text-muted);">
+                    Montaj profesional de placaje decorative din piatră naturală (andezit, calcar, granit)
+                    sau piatră reconstituită, pentru un aspect de lux durabil.
+                </p>
+                <ul style="color:var(--text-muted); padding-left: 1.2rem; line-height: 2;">
+                    <li>Piatră naturală: andezit, calcar, marmură</li>
+                    <li>Piatră reconstituită Split/Stegu/Klimex</li>
+                    <li>Cărămidă aparentă de fațadă</li>
+                    <li>Montaj la soclu sau fațadă completă</li>
+                    <li>Hidroizolație și tratament anti-îngheț</li>
+                </ul>
+                <a asp-page="/CereOferta" class="btn-primary-nt mt-3">Cere ofertă placaje</a>
+            </div>
+        </div>
+
+        <h3 class="text-center mb-4" style="color:var(--primary); font-weight:700;">Alte servicii</h3>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-paint-bucket" style="font-size:1.6rem; color:var(--accent)"></i>
+                    </div>
+                    <h4>Vopsitorii exterioare</h4>
+                    <p>Vopsele lavabile exterioare premium (Baumit, Ceresit), rezistente UV. Aplicare în 2 straturi.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-border-outer" style="font-size:1.6rem; color:var(--accent)"></i>
+                    </div>
+                    <h4>Glafuri & profile decorative</h4>
+                    <p>Montaj glafuri PVC sau aluminiu, cornișe, benzi de racordare și profile ornamentale.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="bi bi-search" style="font-size:1.6rem; color:var(--accent)"></i>
+                    </div>
+                    <h4>Consultanță gratuită</h4>
+                    <p>Venim la proprietate, măsurăm, analizăm starea actuală și propunem cea mai bună soluție.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="oferta-section">
+    <div class="container text-center">
+        <h2 class="mb-3">Ești gata să îți transformi fațada?</h2>
+        <p class="mb-4">Solicită o ofertă gratuită astăzi — fără obligații, fără costuri ascunse.</p>
+        <a asp-page="/CereOferta" class="btn-primary-nt">
+            <i class="bi bi-envelope-fill me-2"></i> Cere ofertă gratuită
+        </a>
+    </div>
+</section>

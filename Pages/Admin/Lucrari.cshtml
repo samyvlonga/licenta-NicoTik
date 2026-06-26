@@ -1,0 +1,148 @@
+@page
+@model NicoTik.Pages.Admin.LucrariModel
+@{
+    ViewData["Title"] = "Lucrări realizate";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="color:var(--primary); font-weight:700;">Lucrări realizate</h2>
+    <button class="btn-primary-nt" data-bs-toggle="modal" data-bs-target="#modalAdaugaLucrare"
+            style="padding:8px 18px; font-size:14px;">
+        <i class="bi bi-plus-lg me-1"></i> Adaugă lucrare
+    </button>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success-nt mb-3">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["Success"]
+    </div>
+}
+
+<div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.5rem;">
+    <div class="row g-3">
+        @foreach (var l in Model.Lucrari)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="work-card">
+                    <div class="work-img-placeholder" style="height:150px; font-size:2.5rem;">
+                        <i class="bi bi-house-fill"></i>
+                    </div>
+                    <div class="work-info">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5>@l.Titlu</h5>
+                                <small><i class="bi bi-geo-alt me-1"></i>@l.Locatie · @l.AnRealizare</small>
+                                <br />
+                                <span class="work-badge">@l.Categorie</span>
+                                @if (l.AfisatPeHomepage)
+                                {
+                                    <span class="work-badge" style="margin-left:4px; background:rgba(25,135,84,0.1); color:#0f5132;">
+                                        <i class="bi bi-house me-1"></i>Homepage
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-2">
+                          
+                            <form method="post" asp-page-handler="ToggleActiv">
+                                <input type="hidden" name="id" value="@l.Id" />
+                                <button type="submit" class="btn btn-sm @(l.Activ ? "btn-outline-warning" : "btn-outline-success")"
+                                        title="@(l.Activ ? "Dezactivează" : "Activează")">
+                                    <i class="bi @(l.Activ ? "bi-eye-slash" : "bi-eye")"></i>
+                                </button>
+                            </form>
+                         
+                            <form method="post" asp-page-handler="Sterge"
+                                  onsubmit="return confirm('Ștergi lucrarea @l.Titlu?')">
+                                <input type="hidden" name="id" value="@l.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (!Model.Lucrari.Any())
+        {
+            <div class="col-12 text-center text-muted py-4">
+                <i class="bi bi-images" style="font-size:3rem; opacity:0.3;"></i>
+                <p class="mt-2">Nu există lucrări adăugate. Apasă "Adaugă lucrare".</p>
+            </div>
+        }
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalAdaugaLucrare" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="border-radius:16px; overflow:hidden;">
+            <div class="modal-header" style="background:var(--primary); border:none;">
+                <h5 class="modal-title text-white">Adaugă lucrare nouă</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-page-handler="Adauga" enctype="multipart/form-data">
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Titlu proiect *</label>
+                            <input asp-for="NovaLucrare.Titlu" class="form-control" placeholder="ex: Vilă Florești" />
+                            <span asp-validation-for="NovaLucrare.Titlu" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Locație *</label>
+                            <input asp-for="NovaLucrare.Locatie" class="form-control" placeholder="ex: Florești, Cluj" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Categorie *</label>
+                            <select asp-for="NovaLucrare.Categorie" class="form-select">
+                                <option value="">-- Selectează --</option>
+                                <option>Termoizolație</option>
+                                <option>Tencuială decorativă</option>
+                                <option>Placaj piatră</option>
+                                <option>Vopsitorie</option>
+                                <option>Pachet complet</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">An realizare</label>
+                            <input asp-for="NovaLucrare.AnRealizare" class="form-control" type="number" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Suprafață (mp)</label>
+                            <input asp-for="NovaLucrare.Suprafata" class="form-control" type="number" placeholder="250" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Descriere</label>
+                            <textarea asp-for="NovaLucrare.Descriere" class="form-control" rows="3"
+                                      placeholder="Descrie pe scurt lucrarea realizată..."></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Imagine (opțional)</label>
+                            <input type="file" name="imagine" class="form-control" accept="image/*" />
+                            <small class="text-muted">Formате acceptate: JPG, PNG, WebP. Max 5MB.</small>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input asp-for="NovaLucrare.AfisatPeHomepage" class="form-check-input" type="checkbox" />
+                                <label class="form-check-label" asp-for="NovaLucrare.AfisatPeHomepage">
+                                    Afișează pe pagina principală (homepage)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anulează</button>
+                    <button type="submit" class="btn-primary-nt" style="padding:8px 20px;">
+                        <i class="bi bi-plus-lg me-1"></i> Adaugă lucrarea
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

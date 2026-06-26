@@ -1,0 +1,149 @@
+﻿@page
+@model NicoTik.Pages.Admin.BeforeAfterAdminModel
+@{
+    ViewData["Title"] = "Before & After";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="color:var(--primary); font-weight:700;">Galerie Before &amp; After</h2>
+    <button class="btn-primary-nt" data-bs-toggle="modal"
+            data-bs-target="#modalAdauga" style="padding:8px 18px; font-size:14px;">
+        <i class="bi bi-plus-lg me-1"></i> Adaugă lucrare
+    </button>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success-nt mb-3">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["Success"]
+    </div>
+}
+
+<div class="row g-3">
+    @foreach (var l in Model.Lucrari)
+    {
+        <div class="col-md-6">
+            <div style="background:white; border:1px solid var(--border); border-radius:12px; overflow:hidden;">
+                <div class="row g-0">
+                    <!-- before -->
+                    <div class="col-6" style="height:120px; background:#e9ecef; display:flex; align-items:center; justify-content:center; position:relative;">
+                        @if (!string.IsNullOrEmpty(l.ImageBefore))
+                        {
+                            <img src="@l.ImageBefore" style="width:100%; height:120px; object-fit:cover;" alt="Before" />
+                        }
+                        else
+                        {
+                            <i class="bi bi-image text-muted" style="font-size:2rem;"></i>
+                        }
+                        <span style="position:absolute; bottom:6px; left:6px; background:rgba(0,0,0,0.5); color:white; font-size:10px; padding:2px 8px; border-radius:10px;">ÎNAINTE</span>
+                    </div>
+                    <!-- after -->
+                    <div class="col-6" style="height:120px; background:#1a1a2e; display:flex; align-items:center; justify-content:center; position:relative;">
+                        @if (!string.IsNullOrEmpty(l.ImageAfter))
+                        {
+                            <img src="@l.ImageAfter" style="width:100%; height:120px; object-fit:cover;" alt="After" />
+                        }
+                        else
+                        {
+                            <i class="bi bi-image" style="font-size:2rem; color:rgba(232,160,0,0.5);"></i>
+                        }
+                        <span style="position:absolute; bottom:6px; right:6px; background:var(--accent); color:white; font-size:10px; padding:2px 8px; border-radius:10px;">DUPĂ</span>
+                    </div>
+                </div>
+                <div style="padding:12px 16px;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 style="margin:0; font-size:14px; font-weight:600; color:var(--primary);">@l.Titlu</h6>
+                            <small class="text-muted">@l.Locatie · @l.Categorie</small>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <form method="post" asp-page-handler="ToggleActiv">
+                                <input type="hidden" name="id" value="@l.Id" />
+                                <button type="submit" class="btn btn-sm @(l.Activ ? "btn-outline-warning" : "btn-outline-success")"
+                                        title="@(l.Activ ? "Dezactivează" : "Activează")">
+                                    <i class="bi @(l.Activ ? "bi-eye-slash" : "bi-eye")"></i>
+                                </button>
+                            </form>
+                            <form method="post" asp-page-handler="Sterge"
+                                  onsubmit="return confirm('Ștergi această lucrare?')">
+                                <input type="hidden" name="id" value="@l.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (!Model.Lucrari.Any())
+    {
+        <div class="col-12 text-center text-muted py-4">
+            <i class="bi bi-images" style="font-size:3rem; opacity:0.3;"></i>
+            <p class="mt-2">Nu există lucrări. Apasă "Adaugă lucrare".</p>
+        </div>
+    }
+</div>
+
+
+<div class="modal fade" id="modalAdauga" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="border-radius:16px; overflow:hidden;">
+            <div class="modal-header" style="background:var(--primary); border:none;">
+                <h5 class="modal-title text-white">Adaugă lucrare Before &amp; After</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-page-handler="Adauga" enctype="multipart/form-data">
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Titlu lucrare *</label>
+                            <input asp-for="NovaLucrare.Titlu" class="form-control" placeholder="ex: Vilă Florești" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Locație *</label>
+                            <input asp-for="NovaLucrare.Locatie" class="form-control" placeholder="ex: Suceava" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Categorie</label>
+                            <select asp-for="NovaLucrare.Categorie" class="form-select">
+                                <option value="">-- Selectează --</option>
+                                <option>Termoizolație</option>
+                                <option>Tencuială decorativă</option>
+                                <option>Placaj piatră</option>
+                                <option>Vopsitorie</option>
+                                <option>Pachet complet</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Descriere</label>
+                            <input asp-for="NovaLucrare.Descriere" class="form-control" placeholder="Scurtă descriere" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-image me-1"></i> Fotografie ÎNAINTE
+                            </label>
+                            <input type="file" name="imageBefore" class="form-control" accept="image/*" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-image-fill me-1" style="color:var(--accent)"></i>
+                                Fotografie DUPĂ
+                            </label>
+                            <input type="file" name="imageAfter" class="form-control" accept="image/*" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anulează</button>
+                    <button type="submit" class="btn-primary-nt" style="padding:8px 20px;">
+                        <i class="bi bi-plus-lg me-1"></i> Adaugă
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

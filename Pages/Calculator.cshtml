@@ -1,0 +1,242 @@
+﻿@page
+@model NicoTik.Pages.CalculatorModel
+@{
+    ViewData["Title"] = "Calculator preț estimativ";
+    ViewData["Description"] = "Calculează gratuit prețul estimativ pentru fațada casei tale.";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-calculator-fill me-2" style="color:var(--accent)"></i>Calculator preț estimativ</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-page="/Index">Acasă</a></li>
+                <li class="breadcrumb-item active">Calculator preț</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-5">
+
+        
+            <div class="col-lg-5">
+                <div style="background:var(--white); border:1px solid var(--border); border-radius:16px; padding:2rem;">
+                    <h4 style="color:var(--primary); font-weight:700; margin-bottom:1.5rem;">
+                        <i class="bi bi-sliders me-2" style="color:var(--accent)"></i>
+                        Configurează lucrarea
+                    </h4>
+
+                  
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tip serviciu</label>
+                        <select id="selectServiciu" class="form-select" onchange="calculeaza()">
+                            <option value="">-- Selectează serviciul --</option>
+                            @foreach (var serviciu in Model.ServiciiDisponibile)
+                            {
+                                <option value="@serviciu">@serviciu</option>
+                            }
+                        </select>
+                    </div>
+
+                 
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Calitate materiale</label>
+                        <div class="d-flex gap-2">
+                            @foreach (var cal in new[] { "Economic", "Standard", "Premium" })
+                            {
+                                <div class="flex-fill">
+                                    <input type="radio" class="btn-check" name="calitate"
+                                           id="cal@(cal)" value="@cal" onchange="calculeaza()">
+                                    <label class="btn btn-outline-secondary w-100" for="cal@(cal)">
+                                        @if (cal == "Economic")
+                                        {
+                                            <span>💰</span>
+                                        }
+                                        @if (cal == "Standard")
+                                        {
+                                            <span>⭐</span>
+                                        }
+                                        @if (cal == "Premium")
+                                        {
+                                            <span>💎</span>
+                                        }
+                                        @cal
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                   
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Suprafață fațadă (mp)</label>
+                        <div class="input-group">
+                            <input type="number" id="suprafata" class="form-control"
+                                   placeholder="ex: 250" min="10" max="5000"
+                                   oninput="calculeaza()" />
+                            <span class="input-group-text">mp</span>
+                        </div>
+                        <small class="text-muted">Includeți toate fațadele casei</small>
+                    </div>
+
+                  
+                    <div class="mb-4 p-3" style="background:rgba(232,160,0,0.08); border-radius:10px; border:1px solid rgba(232,160,0,0.2);">
+                        <small style="color:var(--accent-dark);">
+                            <i class="bi bi-lightbulb-fill me-1"></i>
+                            <strong>Nu știi suprafața?</strong> Înmulțește perimetrul casei cu înălțimea etajelor.
+                            Ex: (10+8+10+8)m × 6m = 216 mp
+                        </small>
+                    </div>
+
+                   
+                    <div id="descriereMaterie" class="mb-3" style="display:none;">
+                        <div class="p-3" style="background:var(--light-bg); border-radius:10px;">
+                            <small><i class="bi bi-info-circle me-1" style="color:var(--accent)"></i></small>
+                            <small id="textDescriere" style="color:var(--text-muted);"></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-lg-7">
+
+                <div id="placeholderResult" class="text-center py-5" style="opacity:0.4;">
+                    <i class="bi bi-calculator" style="font-size:4rem; color:var(--accent);"></i>
+                    <p class="mt-3" style="color:var(--text-muted);">
+                        Completează opțiunile din stânga pentru a vedea prețul estimativ
+                    </p>
+                </div>
+
+                
+                <div id="rezultatCalcul" style="display:none;">
+
+                  
+                    <div style="background:linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius:16px; padding:2rem; color:white; margin-bottom:1.5rem;">
+                        <div class="text-center mb-3">
+                            <span style="color:rgba(255,255,255,0.6); font-size:14px;">Preț estimativ total</span>
+                        </div>
+                        <div class="text-center mb-2">
+                            <span style="font-size:2.5rem; font-weight:700; color:var(--accent);" id="pretMin">0</span>
+                            <span style="color:rgba(255,255,255,0.5); font-size:1.5rem;"> — </span>
+                            <span style="font-size:2.5rem; font-weight:700; color:var(--accent);" id="pretMax">0</span>
+                            <span style="color:rgba(255,255,255,0.6); font-size:1rem; display:block; margin-top:4px;">lei (TVA inclus)</span>
+                        </div>
+                        <hr style="border-color:rgba(255,255,255,0.15);">
+                        <div class="row text-center g-3">
+                            <div class="col-4">
+                                <div style="font-size:1.1rem; font-weight:600; color:var(--accent);" id="pretMpMin">0</div>
+                                <div style="font-size:11px; color:rgba(255,255,255,0.5);">lei/mp minim</div>
+                            </div>
+                            <div class="col-4">
+                                <div style="font-size:1.1rem; font-weight:600;" id="suprafataAfisata">0</div>
+                                <div style="font-size:11px; color:rgba(255,255,255,0.5);">mp suprafață</div>
+                            </div>
+                            <div class="col-4">
+                                <div style="font-size:1.1rem; font-weight:600; color:var(--accent);" id="pretMpMax">0</div>
+                                <div style="font-size:11px; color:rgba(255,255,255,0.5);">lei/mp maxim</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div style="background:white; border:1px solid var(--border); border-radius:16px; padding:1.5rem; margin-bottom:1.5rem;">
+                        <h6 style="color:var(--primary); font-weight:600; margin-bottom:1rem;">
+                            <i class="bi bi-list-check me-2" style="color:var(--accent)"></i>
+                            Detalii estimare
+                        </h6>
+                        <table class="table table-sm mb-0" style="font-size:14px;">
+                            <tr>
+                                <td style="color:var(--text-muted);">Serviciu ales</td>
+                                <td class="fw-semibold" id="detaliiServiciu">—</td>
+                            </tr>
+                            <tr>
+                                <td style="color:var(--text-muted);">Calitate materiale</td>
+                                <td class="fw-semibold" id="detaliiCalitate">—</td>
+                            </tr>
+                            <tr>
+                                <td style="color:var(--text-muted);">Suprafață</td>
+                                <td class="fw-semibold" id="detaliiSuprafata">—</td>
+                            </tr>
+                            <tr>
+                                <td style="color:var(--text-muted);">Preț/mp</td>
+                                <td class="fw-semibold" id="detaliiPretMp">—</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                   
+                    <div class="p-3 mb-4" style="background:rgba(232,160,0,0.08); border-radius:10px; border:1px solid rgba(232,160,0,0.2);">
+                        <small style="color:var(--accent-dark);">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            <strong>Atenție:</strong> Acesta este un preț estimativ orientativ. Prețul final poate varia
+                            în funcție de complexitatea lucrării, accesibilitatea proprietății și condițiile specifice.
+                            Contactați-ne pentru o ofertă exactă.
+                        </small>
+                    </div>
+
+                    
+                    <a id="linkCerereOferta" asp-page="/CereOferta" class="btn-submit-nt d-block text-center"
+                       style="text-decoration:none;">
+                        <i class="bi bi-envelope-fill me-2"></i>
+                        Cere ofertă exactă gratuită
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        
+        const preturi = @Html.Raw(Model.PreturiJson);
+
+        function calculeaza() {
+            const serviciu = document.getElementById('selectServiciu').value;
+            const calitateEl = document.querySelector('input[name="calitate"]:checked');
+            const suprafata = parseFloat(document.getElementById('suprafata').value);
+
+            const calitate = calitateEl ? calitateEl.value : null;
+
+         
+            if (!serviciu || !calitate || !suprafata || suprafata < 1) {
+                document.getElementById('rezultatCalcul').style.display = 'none';
+                document.getElementById('placeholderResult').style.display = 'block';
+                return;
+            }
+
+           
+            const pret = preturi.find(p => p.nume === serviciu && p.calitate === calitate);
+            if (!pret) return;
+
+            const totalMin = Math.round(pret.pretMin * suprafata);
+            const totalMax = Math.round(pret.pretMax * suprafata);
+
+          
+            document.getElementById('pretMin').textContent = totalMin.toLocaleString('ro-RO');
+            document.getElementById('pretMax').textContent = totalMax.toLocaleString('ro-RO');
+            document.getElementById('pretMpMin').textContent = pret.pretMin;
+            document.getElementById('pretMpMax').textContent = pret.pretMax;
+            document.getElementById('suprafataAfisata').textContent = suprafata;
+
+            document.getElementById('detaliiServiciu').textContent = serviciu;
+            document.getElementById('detaliiCalitate').textContent = calitate;
+            document.getElementById('detaliiSuprafata').textContent = suprafata + ' mp';
+            document.getElementById('detaliiPretMp').textContent = pret.pretMin + ' – ' + pret.pretMax + ' lei/mp';
+
+           
+            if (pret.descriere) {
+                document.getElementById('textDescriere').textContent = pret.descriere;
+                document.getElementById('descriereMaterie').style.display = 'block';
+            }
+
+            
+            document.getElementById('placeholderResult').style.display = 'none';
+            document.getElementById('rezultatCalcul').style.display = 'block';
+        }
+    </script>
+}
